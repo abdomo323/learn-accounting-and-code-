@@ -90,11 +90,38 @@ input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
 .cm[hidden]{display:none}.cm img{max-width:100%;max-height:78vh;border-radius:12px;border:1px solid var(--acc)}
 .dd{position:relative}.ddm{display:none;position:absolute;top:100%;right:0;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.dd:hover .ddm,.dd:focus-within .ddm{display:block}.ddm a{display:block;padding:6px 12px;border-radius:8px;font-size:14px;color:var(--txt)}.ddm a:hover{background:var(--card2);color:var(--acc)}@media(max-width:640px){nav .wrap{overflow-x:auto;gap:10px}.ddm{display:none!important}}
 section{display:none}body[data-v="acc"] #acc,body[data-v="dev"] #dev,body[data-v="yt"] #yt,body[data-v="vid"] #vid{display:block;animation:pg .25s ease}body:not([data-v="home"]) header.hero{display:none}@keyframes pg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}body[data-v="home"] nav a[href="#home"],body[data-v="acc"] nav a[href="#acc"].l,body[data-v="dev"] nav a[href="#dev"].l,body[data-v="yt"] nav a[href="#yt"],body[data-v="vid"] nav a[href="#vid"]{color:var(--acc);font-weight:600}
+header.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;animation:float 9s ease-in-out infinite}
+.hero::before{background:var(--acc);top:-80px;left:-60px}.hero::after{background:#8b5cf6;bottom:-120px;right:10%;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,40px) scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 36px rgba(46,196,241,.65)}}
+@keyframes bounce{50%{transform:translateY(-12px) scale(1.08)}}
+.btn.p{animation:pulse 2.5s infinite}.c,.tcard{animation:up .5s backwards;animation-delay:var(--d,0ms)}
+.mega{display:none;position:absolute;top:100%;right:0;width:min(400px,92vw);background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:12px 14px;box-shadow:0 18px 50px rgba(46,196,241,.2);z-index:9}
+.dd:hover .mega,.dd:focus-within .mega{display:block;animation:pop .25s}
+.mega h5{margin:6px 0;font-size:13px;color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+.mg a{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:14px;font-size:12px;color:var(--txt)!important;font-weight:400!important;transition:.2s}
+.mg a b{font-size:22px}.mg a:hover{transform:translateY(-4px) scale(1.06);border-color:var(--acc);box-shadow:0 8px 20px rgba(46,196,241,.25)}
+.ov{position:fixed;inset:0;z-index:55;background:rgba(3,8,16,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fade .2s}.ov[hidden]{display:none}
+.pop{width:min(460px,100%);background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--acc);border-radius:22px;padding:22px;box-shadow:0 20px 70px rgba(46,196,241,.25);animation:pop .35s cubic-bezier(.2,1.3,.4,1);position:relative;z-index:2}
+.pop h3{margin:6px 0}.celeb{text-align:center}.celeb input{width:100%;margin:10px 0;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 14px;font:inherit;text-align:center}
+#cf{position:absolute;inset:0;pointer-events:none;z-index:1}.trophy{font-size:72px;animation:bounce 1s infinite}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,40px);opacity:0;background:var(--acc);color:#04121a;padding:10px 20px;border-radius:999px;font-weight:600;z-index:70;transition:.35s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+.cv{height:92px;border-radius:12px;background:linear-gradient(135deg,hsl(var(--h) 80% 45%),hsl(calc(var(--h) + 50) 80% 32%));display:grid;place-items:center;font-size:40px;position:relative;overflow:hidden}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:.7s}.c:hover .cv::after{transform:translateX(120%)}
+.cv.big{height:130px;margin-bottom:12px;font-size:56px}.bd{position:absolute;top:8px;left:8px;background:#fff;color:#065f46;font-style:normal;font-size:12px;padding:2px 10px;border-radius:999px}
+.mute{color:var(--mute);margin:4px 0}.ph iframe{border-radius:14px}
+@media(max-width:640px){.mega{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-align:center;font-size:13px}
 </style>
 </head>
 <body id="top">
-<nav><div class="wrap"><span class="logo">⚡ مركز التعلم</span><a class="l" href="#home">🏠 الرئيسية</a><div class="dd"><a class="l" href="#acc">📊 تعلم محاسبة ▾</a><div class="ddm"><a href="#acc" data-go="مبتدئ">مبادئ</a><a href="#acc" data-go="متوسط">متوسط</a><a href="#acc" data-go="متقدم">متقدم</a><a href="#acc" data-go="منصات">منصات ومواقع</a></div></div><div class="dd"><a class="l" href="#dev">💻 تعلم برمجة ▾</a><div class="ddm"><a href="#dev" data-go="HTML">HTML</a><a href="#dev" data-go="CSS">CSS</a><a href="#dev" data-go="JavaScript">JavaScript</a><a href="#dev" data-go="Node.js">Node.js</a></div></div><a class="l" href="#yt">🎓 كورساتي</a><a class="l" href="#vid">🪐 فيديوهات</a><span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
+<nav><div class="wrap"><span class="logo">⚡ مركز التعلم</span><a class="l" href="#home">🏠 الرئيسية</a><div class="dd"><a class="l" href="#acc">📊 تعلم محاسبة ▾</a><div class="ddm"><a href="#acc" data-go="مبتدئ">مبادئ</a><a href="#acc" data-go="متوسط">متوسط</a><a href="#acc" data-go="متقدم">متقدم</a><a href="#acc" data-go="منصات">منصات ومواقع</a></div></div><div class="dd"><a class="l" href="#dev">💻 تعلم برمجة ▾</a><div class="ddm"><a href="#dev" data-go="HTML">HTML</a><a href="#dev" data-go="CSS">CSS</a><a href="#dev" data-go="JavaScript">JavaScript</a><a href="#dev" data-go="Node.js">Node.js</a></div></div><a class="l" href="#vid">🪐 فيديوهات</a><div class="dd"><a class="l" href="#yt">▶ كورسات يوتيوب ▾</a><div class="mega"><h5>💻 Coding</h5><div class="mg"><a href="#yt" data-yc="برمجة|الكل"><b>🧩</b>الكل</a><a href="#yt" data-yc="برمجة|HTML"><b>🌐</b>HTML</a><a href="#yt" data-yc="برمجة|CSS"><b>🎨</b>CSS</a><a href="#yt" data-yc="برمجة|JavaScript"><b>⚡</b>JavaScript</a><a href="#yt" data-yc="برمجة|Git"><b>🔀</b>Git</a></div><h5>📊 Accounting (محاسبة)</h5><div class="mg"><a href="#yt" data-yc="محاسبة|الكل"><b>📚</b>الكل</a><a href="#yt" data-yc="محاسبة|مبتدئ"><b>🌱</b>مبتدئ</a><a href="#yt" data-yc="محاسبة|متوسط"><b>📈</b>متوسط</a><a href="#yt" data-yc="محاسبة|متقدم"><b>🚀</b>متقدم</a></div></div></div><span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
 
 <header class="hero"><div class="wrap">
 <h1>كل يوم <span>حاجة جديدة</span> في المحاسبة والبرمجة</h1>
@@ -112,9 +139,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-al
 </div></section>
 
 <section id="yt"><div class="wrap">
-<h2>🎓 كورساتي (على طريقة Terra Courses)</h2><p>قوائم تشغيل يوتيوب منظمة كدروس: شغّل الدرس، وبعد ما يخلص بيتعلّم ✅ ويفتح اللي بعده لحد ما تخلص الكورس وتاخد شهادتك.</p>
+<h2>▶ كورسات يوتيوب (على طريقة Terra Courses)</h2><p>قوائم تشغيل يوتيوب منظمة كدروس: شغّل الدرس، وبعد ما يخلص بيتعلّم ✅ ويفتح اللي بعده لحد ما تخلص الكورس وتاخد شهادتك.</p>
 <div id="yh"></div><div id="yv" hidden></div>
 </div></section>
+<div class="ov" id="pm" hidden><div class="pop" id="pmb"></div></div>
+<div class="ov" id="cel" hidden><canvas id="cf"></canvas><div class="pop celeb" id="celb"></div></div>
+<div id="toast"></div>
 <div class="cm" id="cm" hidden><div><img id="ci" alt="شهادة"><br><a class="go" id="cd" download="certificate.png">⬇ تحميل الشهادة</a> &nbsp; <button class="mx" id="cx">✕ إغلاق</button></div></div>
 
 <section id="vid"><div class="wrap">
@@ -237,49 +267,95 @@ document.getElementById("md").onclick=ev=>{if(ev.target.id==="md")cl()};
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")cl()});
 document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-e]");if(b)play(b.dataset.e,b.dataset.t)});
 const YC=[
+{id:"ct",t:"المحاسبة المالية الشاملة – محاسبة تيوب",cat:"محاسبة",lv:"مبتدئ",by:"محاسبة تيوب",p:"PLKKg-u7mFjzrfCydtjTA8iSOKHrGBrssz"},
+{id:"hs",t:"المحاسبة من الأساسيات للقوائم – حسام سعد",cat:"محاسبة",lv:"مبتدئ",by:"حسام سعد",p:"PL2MXY0X4flhkXb3llF5h-FqfFPiZPk-oL"},
+{id:"ew",t:"المحاسبة المالية – عارف وتعلم",cat:"محاسبة",lv:"مبتدئ",by:"عارف وتعلم",p:"PLTYOHTiqqrDzluGMkpmQj6jGa9FvwHfM5"},
 {id:"fa",t:"المحاسبة المالية – د. أحمد أبو زيد",cat:"محاسبة",lv:"مبتدئ",by:"Ahmed Abou Zeid",L:["فكرة عامة عن المحاسبة المالية", "الدورة المحاسبية وقيود اليومية", "قيود يومية الخزينة", "كشف حركة الخزينة بالإكسيل", "قيود العمليات مع البنوك", "قيود المشتريات", "قيود المبيعات", "قيود المصروفات", "قيود الإيرادات", "قيود رأس المال", "قيود القروض", "قيود المسحوبات الشخصية", "قيود الأصول الثابتة", "إهلاك الأصول الثابتة", "إعادة تقدير الأصول الثابتة", "الاستغناء عن الأصول الثابتة", "أوراق القبض", "أوراق الدفع", "الشيكات البنكية", "تمرين الأوراق التجارية", "المدينون والدائنون", "الديون المشكوك في تحصيلها", "الديون المعدومة", "تمرين المدينون وأنواع الديون", "أنواع الأخطاء المحاسبية", "طرق تصحيح الأخطاء", "الترحيل وترصيد دفتر الأستاذ", "تمرين اليومية والأستاذ", "اليومية الأمريكية والأستاذ المساعد", "ميزان المراجعة بالإكسيل", "التسويات الجردية", "تمرين ميزان المراجعة بعد التسويات", "قائمة الدخل", "قائمة حقوق الملكية", "قائمة المركز المالي (الميزانية)"]},
 {id:"cfi",t:"Accounting Fundamentals – CFI",cat:"محاسبة",lv:"مبتدئ",by:"Corporate Finance Institute (English)",p:"PLl3-0Xe_motSFtbjUM_q6veiaOiembIFC",L:["Accounting Fundamentals (Part 1)", "How to Do a Balance Sheet (Part 2)", "How to Prepare an Income Statement (Part 3)", "Cash Flow Statement (Part 1)", "Cash Flow Statement (Part 2)", "Course Summary"]},
 {id:"bt",t:"المحاسبة المالية – بتاع حسابات",cat:"محاسبة",lv:"مبتدئ",by:"BTA3HSABAT",n:13},
 {id:"ams",t:"المحاسبة المالية – AMS للمحاسبة والضرائب",cat:"محاسبة",lv:"مبتدئ",by:"AMS",n:11},
+{id:"ea",t:"قناة Easy Accounting – محاسبة وIFRS",cat:"محاسبة",lv:"مبتدئ",by:"Easy Accounting (قناة كاملة)",p:"UUIDRhTTbFy41-5-cNgm6jKA"},
+{id:"im",t:"المحاسبة المتوسطة – محاسبة تيوب",cat:"محاسبة",lv:"متوسط",by:"محاسبة تيوب",p:"PLKKg-u7mFjzrnWbMFIGHRFesY4M5yyUe5"},
+{id:"cost",t:"محاسبة التكاليف – محاسبة تيوب",cat:"محاسبة",lv:"متوسط",by:"محاسبة تيوب",p:"PLKKg-u7mFjzrgvzcpao55JrcMrLJUzEU6"},
+{id:"kw",t:"قناة كوكب المحاسبة – كل الفيديوهات",cat:"محاسبة",lv:"متوسط",by:"كوكب المحاسبة (قناة كاملة)",p:"UUoxap1-NZjW0hh6h71wZDww"},
 {id:"ag",t:"المحاسبة المالية – محمد الأجاوي",cat:"محاسبة",lv:"متوسط",by:"Mohamed Alagawy",n:33},
 {id:"ao",t:"المحاسبة المالية – محاسبة أونلاين",cat:"محاسبة",lv:"متوسط",by:"محاسبة أونلاين",n:23},
 {id:"tb",t:"Financial Accounting – Tony Bell",cat:"محاسبة",lv:"متوسط",by:"Tony Bell (English)",L:["FA1 Introduction to Financial Accounting","FA2 The Accounting Equation","FA3 Assets, Liabilities and Equity","FA4 Preparing the Financial Statements","FA5 Income Statement","FA6 Statement of Changes in Equity","FA7 Balance Sheet","FA8 Financial Ratios","FA9 Journal Entries Explained","FA10 Journal Entries Example","FA11 T-Accounts","FA12 Trial Balance","FA13 Adjusting Entries Explained","Journal Entry Bootcamp","FA14 Adjusting Entries Examples","FA15 More Adjusting Examples","FA16 Adjusted Trial Balance","FA17 Detailed Financial Statements","FA18 Closing Entries","FA19 Accounting for Cash"]},
-{id:"html",t:"HTML – Elzero Web School",cat:"برمجة",lv:"مبتدئ",by:"Elzero Web School",p:"PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji",n:36},
-{id:"css",t:"CSS – Elzero Web School",cat:"برمجة",lv:"مبتدئ",by:"Elzero Web School",p:"PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe",n:88},
-{id:"js",t:"JavaScript Bootcamp – Elzero",cat:"برمجة",lv:"متوسط",by:"Elzero Web School",p:"PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv",n:188}
+{id:"cs",t:"نظم محاسبة التكاليف – محاسبة تيوب",cat:"محاسبة",lv:"متقدم",by:"محاسبة تيوب",p:"PLKKg-u7mFjzpfIVtYcv8iSvjZKOgMk5T9"},
+{id:"html",t:"HTML – Elzero Web School",cat:"برمجة",lv:"مبتدئ",tp:"HTML",by:"Elzero Web School",p:"PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji"},
+{id:"css",t:"CSS – Elzero Web School",cat:"برمجة",lv:"مبتدئ",tp:"CSS",by:"Elzero Web School",p:"PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe"},
+{id:"js",t:"JavaScript Bootcamp – Elzero",cat:"برمجة",lv:"متوسط",tp:"JavaScript",by:"Elzero Web School",p:"PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv"},
+{id:"git",t:"Git & GitHub – Elzero",cat:"برمجة",lv:"مبتدئ",tp:"Git",by:"Elzero Web School",p:"PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF"}
 ];
-st.yc=st.yc||{c:[],pl:{},d:{},name:""};
+
+st.yc=st.yc||{c:[],pl:{},d:{},name:""};st.yc.n=st.yc.n||{};st.yc.tt=st.yc.tt||{};st.yc.ok=st.yc.ok||{};
+const $=id=>document.getElementById(id);
 const AC=()=>[...YC,...st.yc.c];
-const LT=c=>c.L||Array.from({length:c.n},(_,i)=>"الدرس "+(i+1));
+const cN=c=>c.L?c.L.length:(st.yc.n[c.id]||c.n||0);
+const LT=c=>c.L||Array.from({length:cN(c)},(_,i)=>(st.yc.tt[c.id]||{})[i]||"الدرس "+(i+1));
 const pid=u=>{u=(u||"").trim();try{return new URL(u).searchParams.get("list")}catch(e){return /^(PL|UU|OL|FL)[\w-]{8,}$/.test(u)?u:null}};
-let cc=null,ci=0;
+const hue=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))%360;return h};
+const prog=c=>Object.keys(st.yc.d[c.id]||{}).length;
+const cur=()=>AC().find(x=>x.id===cc);
+let cc=null,ci=0,le=0;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
 function yH(){
- const el=document.getElementById("yh");document.getElementById("yv").hidden=true;el.hidden=false;
- const yf=st.f.yc||"الكل";el.innerHTML='<div class="tabs">'+["الكل","محاسبة","برمجة"].map(k=>'<button class="tab '+(k===yf?"on":"")+'" data-yf="'+k+'">'+k+'</button>').join("")+'</div><div class="grid">'+AC().filter(c=>yf==="الكل"||c.cat===yf).map(c=>{const n=LT(c).length,k=Object.keys(st.yc.d[c.id]||{}).length;return '<div class="c"><div class="tags"><span class="tag">'+esc(c.cat)+'</span><span class="tag">'+n+' درس</span>'+(c.lv?'<span class="tag free">'+esc(c.lv)+'</span>':'')+'</div><h4>'+esc(c.t)+'</h4><p>'+esc(c.by)+' • التقدم '+k+'/'+n+(k===n?' 🎓':'')+'</p><div class="bar" style="margin:4px 0"><i style="width:'+Math.round(k/n*100)+'%"></i></div><div class="row"><button class="pbtn" data-oc="'+esc(c.id)+'">افتح الكورس</button></div></div>'}).join("")+'</div>'+
- '<div class="note"><b>➕ أضف كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس"><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>';
- document.getElementById("na").onclick=()=>{const t=document.getElementById("nt").value.trim(),p=pid(document.getElementById("nl").value),n=parseInt(document.getElementById("nn").value);if(!t||!p||!(n>0)){document.getElementById("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=) وعدد الدروس";return}const id="c"+Date.now();st.yc.c.push({id:id,t:t,cat:"مضاف",by:"YouTube",n:n});st.yc.pl[id]=p;save();yH()};
+ const el=$("yh");$("yv").hidden=true;el.hidden=false;
+ const cf=st.f.yc||"الكل",lf=st.f.ycl||"الكل";
+ const chips=(a,v,k)=>a.map(x=>`<button class="tab ${x===v?"on":""}" data-${k}="${x}">${x}</button>`).join("");
+ const list=AC().filter(c=>(cf==="الكل"||c.cat===cf)&&(lf==="الكل"||c.lv===lf||c.tp===lf));
+ el.innerHTML=`<div class="tabs">${chips(["الكل","محاسبة","برمجة"],cf,"yf")}</div><div class="tabs">${chips(["الكل","مبتدئ","متوسط","متقدم"],lf,"yl")}</div><div class="grid">`+
+ (list.length?list.map((c,ix)=>{const n=cN(c),k=prog(c);return `<div class="c" style="--d:${Math.min(ix,12)*45}ms"><div class="cv" style="--h:${hue(c.id)}"><span>${c.cat==="محاسبة"?"📊":"💻"}</span>${n&&k>=n?'<i class="bd">🎓 مكتمل</i>':''}</div><div class="tags"><span class="tag">${esc(c.cat)}</span>${c.lv?`<span class="tag free">${esc(c.lv)}</span>`:""}<span class="tag">${n?n+" درس":"قائمة تشغيل"}</span></div><h4>${esc(c.t)}</h4><p>${esc(c.by)} • ${n?"التقدم "+k+"/"+n:"العدد بيتحدد أول ما تشغّله"}</p><div class="bar" style="margin:4px 0"><i style="width:${n?Math.round(k/n*100):0}%"></i></div><div class="row"><button class="pbtn" data-pop="${esc(c.id)}">${k?"كمّل":"ابدأ"} ▶</button></div></div>`}).join(""):'<p class="mute">مفيش كورسات بالفلتر ده لسه. جرّب فلتر تاني أو أضف كورس من تحت.</p>')+
+ `</div><div class="note"><b>➕ أضف أي كورس من يوتيوب</b><div class="fm"><input id="nt" placeholder="اسم الكورس"><input id="nl" placeholder="لينك قائمة التشغيل"><input id="nn" type="number" min="1" placeholder="عدد الدروس (اختياري)"><button class="pbtn" id="na">أضف</button></div><span id="nm"></span></div>`;
+ $("na").onclick=()=>{const t=$("nt").value.trim(),p=pid($("nl").value),n=parseInt($("nn").value)||0;if(!t||!p){$("nm").textContent="اكتب الاسم ولينك قائمة تشغيل صحيح (فيه list=)";return}st.yc.c.push({id:"c"+Date.now(),t:t,cat:st.f.yc==="برمجة"?"برمجة":"محاسبة",lv:"مضاف",by:"YouTube",n:n,p:p});save();toast("✅ اتضاف الكورس");yH()};
 }
+function pop(id){const c=AC().find(x=>x.id===id),n=cN(c),k=prog(c),has=c.p||st.yc.pl[id];
+ $("pmb").innerHTML=`<div class="cv big" style="--h:${hue(id)}"><span>${c.cat==="محاسبة"?"📊":"💻"}</span></div><div class="tags"><span class="tag">${esc(c.cat)}</span>${c.lv?`<span class="tag free">${esc(c.lv)}</span>`:""}<span class="tag">يشتغل جوا الموقع</span></div><h3>${esc(c.t)}</h3><p class="mute">${esc(c.by)}</p><div class="bar"><i style="width:${n?Math.round(k/n*100):0}%"></i></div><p class="mute">${n?"التقدم "+k+" من "+n+" درس":"عدد الدروس هيتحدد تلقائي أول ما الكورس يشتغل."} ${has?"":"محتاج تلصق لينك قايمة التشغيل مرة واحدة."} وفي الآخر بتاخد شهادة.</p><div class="fm"><button class="pbtn" data-oc="${esc(id)}">▶ ${k?"كمّل الكورس":"ابدأ الكورس"}</button><button class="mx" data-cl="pm">إغلاق</button></div>`;$("pm").hidden=false}
+function yLi(c){const L=LT(c),d=st.yc.d[c.id]||{};if(!L.length)return '<div class="li">القايمة هتتملي أول ما الفيديو يشتغل ▶</div>';return L.map((t,i)=>`<div class="li ${d[i]?"dn":""}${i===ci?" on":""}"><input type="checkbox" data-ck="${i}" ${d[i]?"checked":""}><button class="lt" data-pl="${i}">${i+1}. ${esc(t)}</button></div>`).join("")}
+function yL(){const c=cur();if(!c||!$("ls"))return;const n=cN(c),k=prog(c);$("ls").innerHTML=yLi(c);$("yb2").style.width=(n?Math.round(k/n*100):0)+"%";$("ypt").textContent=n?k+" / "+n+" درس":"";const on=document.querySelector("#ls .li.on");if(on)on.scrollIntoView({block:"nearest"})}
 function yV(){
- const c=AC().find(x=>x.id===cc),L=LT(c),d=st.yc.d[cc]||{},k=Object.keys(d).length,p=c.p||st.yc.pl[cc],v=document.getElementById("yv");
- document.getElementById("yh").hidden=true;v.hidden=false;
- v.innerHTML='<button class="tab" id="yb">→ كل الكورسات</button><h3>'+esc(c.t)+'</h3><div class="bar"><i style="width:'+Math.round(k/L.length*100)+'%"></i></div>'+
- (p?'':'<div class="note">الصق لينك قائمة التشغيل للكورس من يوتيوب مرة واحدة عشان الدروس تشتغل هنا. <a class="go" target="_blank" rel="noopener" href="'+ytS(c.t+' '+c.by)+'">🔎 دوّر على القائمة في يوتيوب ↗</a><div class="fm"><input id="pl" placeholder="https://www.youtube.com/playlist?list=..."><button class="pbtn" id="ps">حفظ</button></div></div>')+
- '<div class="yl"><div><div class="ph" id="yp">'+(p?'اختار درس من القائمة':'اربط القائمة أولًا')+'</div><div class="fm"><button class="pbtn" id="yn">✅ خلصت الدرس وكمّل</button>'+(k===L.length?'<input id="yname" placeholder="اسمك على الشهادة" value="'+esc(st.yc.name||"")+'"><button class="pbtn" id="yc">🎓 شهادتي</button>':'')+'</div></div>'+
- '<div class="ls">'+L.map((t,i)=>'<div class="li '+(d[i]?'dn':'')+(i===ci?' on':'')+'"><input type="checkbox" data-ck="'+i+'" '+(d[i]?'checked':'')+'><button class="lt" data-pl="'+i+'">'+(i+1)+'. '+esc(t)+'</button></div>').join("")+'</div></div>';
- document.getElementById("yb").onclick=yH;
- const ps=document.getElementById("ps");if(ps)ps.onclick=()=>{const q=pid(document.getElementById("pl").value);if(q){st.yc.pl[cc]=q;save();yV()}};
-}
-function yP(i){ci=i;const c0=AC().find(x=>x.id===cc),p=c0.p||st.yc.pl[cc];yV();if(p)document.getElementById("yp").innerHTML='<iframe src="https://www.youtube.com/embed/videoseries?autoplay=1&playsinline=1&enablejsapi=1&list='+encodeURIComponent(p)+'&index='+i+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';const f=document.querySelector("#yp iframe");if(f)f.onload=()=>f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}
-let le=0;window.addEventListener("message",ev=>{const f=document.querySelector("#yp iframe");if(!f||ev.source!==f.contentWindow||!cc)return;let d;try{d=JSON.parse(ev.data)}catch(e){return}const en=d.event==="onStateChange"&&d.info===0||d.event==="infoDelivery"&&d.info&&d.info.playerState===0;if(!en||Date.now()-le<4000)return;le=Date.now();const dd=st.yc.d[cc]=st.yc.d[cc]||{};dd[ci]=1;save();const n=LT(AC().find(x=>x.id===cc)).length;ci+1<n?yP(ci+1):yV()});
-function cert(){const c=AC().find(x=>x.id===cc);st.yc.name=document.getElementById("yname").value.trim();save();const cv=document.createElement("canvas");cv.width=1200;cv.height=800;const x=cv.getContext("2d");x.fillStyle="#06090f";x.fillRect(0,0,1200,800);x.strokeStyle="#2ec4f1";x.lineWidth=6;x.strokeRect(30,30,1140,740);x.strokeStyle="#1b2a40";x.lineWidth=2;x.strokeRect(50,50,1100,700);x.direction="rtl";x.textAlign="center";x.fillStyle="#2ec4f1";x.font="700 64px Cairo,Tahoma,Arial";x.fillText("شهادة إتمام كورس",600,190);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("تشهد منصة مركز التعلم بأن",600,290);x.fillStyle="#e8f1fb";x.font="700 70px Cairo,Tahoma,Arial";x.fillText(st.yc.name||"المتعلم المجتهد",600,400);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("قد أتم بنجاح كورس",600,490);x.fillStyle="#7be0ff";x.font="700 48px Cairo,Tahoma,Arial";x.fillText(c.t,600,570);x.fillStyle="#8aa0ba";x.font="28px Cairo,Tahoma,Arial";x.fillText(new Date().toLocaleDateString("ar-EG")+" • "+LT(c).length+" درس",600,680);const u=cv.toDataURL("image/png");document.getElementById("ci").src=u;document.getElementById("cd").href=u;document.getElementById("cm").hidden=false}
+ const c=cur(),n=cN(c),k=prog(c),p=c.p||st.yc.pl[cc],v=$("yv");$("yh").hidden=true;v.hidden=false;
+ v.innerHTML='<button class="tab" id="yb">→ كل الكورسات</button><h3>'+esc(c.t)+'</h3><div class="bar"><i id="yb2" style="width:'+(n?Math.round(k/n*100):0)+'%"></i></div>'+
+ (p?'':'<div class="note">الصق لينك قايمة التشغيل مرة واحدة عشان الدروس تشتغل هنا. <a class="go" target="_blank" rel="noopener" href="'+ytS(c.t+" "+c.by)+'">🔎 دوّر على القايمة في يوتيوب ↗</a><div class="fm"><input id="pl" placeholder="https://www.youtube.com/playlist?list=..."><button class="pbtn" id="ps">حفظ وابدأ</button></div></div>')+
+ '<div class="yl"><div><div class="ph" id="yp">'+(p?"اختار درس من القايمة":"اربط القايمة أولًا")+'</div><div class="fm"><button class="pbtn" id="yn">✅ خلصت الدرس وكمّل</button><span class="chip" id="ypt"></span>'+(n&&k>=n?'<input id="yname" placeholder="اسمك على الشهادة" value="'+esc(st.yc.name||"")+'"><button class="pbtn" id="yc">🎓 شهادتي</button>':'')+'</div></div><div class="ls" id="ls"></div></div>';
+ $("yb").onclick=yH;const ps=$("ps");if(ps)ps.onclick=()=>{const q=pid($("pl").value);if(q){st.yc.pl[cc]=q;save();yP(ci)}};yL()}
+function yP(i){ci=i;const c=cur(),p=c.p||st.yc.pl[cc];yV();if(!p)return;
+ $("yp").innerHTML='<iframe src="https://www.youtube.com/embed/videoseries?autoplay=1&playsinline=1&enablejsapi=1&rel=0&list='+encodeURIComponent(p)+'&index='+i+'" title="'+esc(c.t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ const f=document.querySelector("#yp iframe");f.onload=()=>f.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*")}
+function done(i){const c=cur(),d=st.yc.d[cc]=st.yc.d[cc]||{};d[i]=1;save();const n=cN(c);
+ if(n&&prog(c)>=n){yL();if(!st.yc.ok[cc])celebrate(c);else toast("🎓 كورس مكتمل، اضغط شهادتي");return}
+ toast("✅ خلصت الدرس "+(i+1)+(n?" من "+n:"")+" – بنفتح اللي بعده");
+ if(!n||i+1<n)setTimeout(()=>{if(cc===c.id)yP(i+1)},900);else yL()}
+function end(){if(Date.now()-le<4000)return;le=Date.now();done(ci)}
+window.addEventListener("message",ev=>{const f=document.querySelector("#yp iframe");if(!f||ev.source!==f.contentWindow||!cc)return;let d;try{d=JSON.parse(ev.data)}catch(e){return}
+ const c=cur(),inf=d.info;if(!c)return;if(d.event==="onStateChange"&&inf===0){end();return}if(!inf||typeof inf!=="object")return;
+ let ch=0;
+ if(!c.L&&Array.isArray(inf.playlist)&&inf.playlist.length&&st.yc.n[cc]!==inf.playlist.length){st.yc.n[cc]=inf.playlist.length;ch=1}
+ if(typeof inf.playlistIndex==="number"&&inf.playlistIndex>=0&&inf.playlistIndex!==ci){ci=inf.playlistIndex;ch=1}
+ if(!c.L&&inf.videoData&&inf.videoData.title){const t=st.yc.tt[cc]=st.yc.tt[cc]||{};if(t[ci]!==inf.videoData.title){t[ci]=inf.videoData.title;ch=1}}
+ if(ch){save();yL()}
+ if(inf.playerState===0)end()});
+function confetti(){const cv=$("cf"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const P=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,r:4+Math.random()*6,v:2+Math.random()*4,s:Math.random()*2-1,c:"hsl("+Math.random()*360+",90%,60%)",a:Math.random()*6}));let f=0;(function t(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.x+=p.s+Math.sin(p.a+=.05);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++f<300&&!$("cel").hidden)requestAnimationFrame(t);else x.clearRect(0,0,cv.width,cv.height)})()}
+function celebrate(c){st.yc.ok[c.id]=1;save();yL();
+ $("celb").innerHTML='<div class="trophy">🏆</div><h2>مبروك! خلصت الكورس</h2><p class="mute">'+esc(c.t)+'</p><input id="cname" placeholder="اسمك على الشهادة" value="'+esc(st.yc.name||"")+'"><div class="fm" style="justify-content:center"><button class="pbtn" id="cgo">🎓 اطلع شهادتي</button><button class="mx" data-cl="cel">بعدين</button></div>';
+ $("cel").hidden=false;confetti()}
+function cert(nm){const c=AC().find(x=>x.id===cc);st.yc.name=(nm!==undefined?nm:($("yname")||{value:st.yc.name||""}).value).trim();save();const cv=document.createElement("canvas");cv.width=1200;cv.height=800;const x=cv.getContext("2d");x.fillStyle="#06090f";x.fillRect(0,0,1200,800);x.strokeStyle="#2ec4f1";x.lineWidth=6;x.strokeRect(30,30,1140,740);x.strokeStyle="#1b2a40";x.lineWidth=2;x.strokeRect(50,50,1100,700);x.direction="rtl";x.textAlign="center";x.fillStyle="#2ec4f1";x.font="700 64px Cairo,Tahoma,Arial";x.fillText("شهادة إتمام كورس",600,190);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("تشهد منصة مركز التعلم بأن",600,290);x.fillStyle="#e8f1fb";x.font="700 70px Cairo,Tahoma,Arial";x.fillText(st.yc.name||"المتعلم المجتهد",600,400);x.fillStyle="#8aa0ba";x.font="32px Cairo,Tahoma,Arial";x.fillText("قد أتم بنجاح كورس",600,490);x.fillStyle="#7be0ff";x.font="700 48px Cairo,Tahoma,Arial";x.fillText(c.t,600,570);x.fillStyle="#8aa0ba";x.font="28px Cairo,Tahoma,Arial";x.fillText(new Date().toLocaleDateString("ar-EG")+" • "+LT(c).length+" درس",600,680);const u=cv.toDataURL("image/png");document.getElementById("ci").src=u;document.getElementById("cd").href=u;document.getElementById("cm").hidden=false}
 document.getElementById("cx").onclick=()=>{document.getElementById("cm").hidden=true};
+
 document.addEventListener("click",ev=>{const t=ev.target;let a;
- if(a=t.closest("[data-oc]")){cc=a.dataset.oc;ci=0;yV();document.getElementById("yt").scrollIntoView()}
+ if(t.classList&&t.classList.contains("ov")&&t.id!=="cel"){t.hidden=true;return}
+ if(a=t.closest("[data-cl]"))$(a.dataset.cl).hidden=true;
+ else if(a=t.closest("[data-pop]"))pop(a.dataset.pop);
+ else if(a=t.closest("[data-oc]")){cc=a.dataset.oc;const c=cur(),d=st.yc.d[cc]||{},n=cN(c);let i=0;while(d[i]&&(!n||i<n-1))i++;ci=i;$("pm").hidden=true;(c.p||st.yc.pl[cc])?yP(ci):yV();window.scrollTo(0,0)}
  else if(a=t.closest("[data-yf]")){st.f.yc=a.dataset.yf;save();yH()}
+ else if(a=t.closest("[data-yl]")){st.f.ycl=a.dataset.yl;save();yH()}
+ else if(a=t.closest("[data-yc]")){const q=a.dataset.yc.split("|");st.f.yc=q[0];st.f.ycl=q[1]||"الكل";save();yH()}
  else if(a=t.closest("[data-pl]"))yP(+a.dataset.pl);
- else if(t.id==="yn"){const d=st.yc.d[cc]=st.yc.d[cc]||{};d[ci]=1;save();const n=LT(AC().find(x=>x.id===cc)).length;if(ci+1<n)yP(ci+1);else yV()}
- else if(t.id==="yc")cert()});
-document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.dataset.ck!==undefined){const d=st.yc.d[cc]=st.yc.d[cc]||{};if(t.checked)d[t.dataset.ck]=1;else delete d[t.dataset.ck];save();yV()}});
+ else if(t.id==="yn")done(ci);
+ else if(t.id==="yc")cert();
+ else if(t.id==="cgo"){const nm=$("cname").value;$("cel").hidden=true;cert(nm)}});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.dataset.ck!==undefined){const c=cur(),d=st.yc.d[cc]=st.yc.d[cc]||{};if(t.checked)d[t.dataset.ck]=1;else delete d[t.dataset.ck];save();yL();const n=cN(c);if(t.checked&&n&&prog(c)>=n&&!st.yc.ok[cc])celebrate(c)}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")document.querySelectorAll(".ov").forEach(o=>o.hidden=true)});
 yH();
 rVid();
 all();
