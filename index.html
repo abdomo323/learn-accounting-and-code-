@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مركز التعلم اليومي | محاسبة وبرمجة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090f;--card:#0d1420;--card2:#111b2b;--line:#1b2a40;--txt:#e8f1fb;--mute:#8aa0ba;--acc:#2ec4f1;--acc2:#7be0ff;--ok:#34d399;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef6fc;--card:#fff;--card2:#f3f9fe;--line:#cfe3f3;--txt:#0b1c2c;--mute:#51697f;--acc:#0891c7;--acc2:#0b6e99;--ok:#059669}}
+:root[data-theme="light"]{--bg:#eef6fc;--card:#fff;--card2:#f3f9fe;--line:#cfe3f3;--txt:#0b1c2c;--mute:#51697f;--acc:#0891c7;--acc2:#0b6e99;--ok:#059669}
+:root[data-theme="dark"]{--bg:#06090f;--card:#0d1420;--card2:#111b2b;--line:#1b2a40;--txt:#e8f1fb;--mute:#8aa0ba;--acc:#2ec4f1;--acc2:#7be0ff;--ok:#34d399}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 85% -10%,rgba(46,196,241,.16),transparent),var(--bg);color:var(--txt);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:800;font-size:18px;color:var(--acc)}
+nav .sp{flex:1}
+nav a.l{color:var(--mute);font-size:14px}nav a.l:hover{color:var(--acc)}
+.tg{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit}
+header.hero{padding:64px 0 30px}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px;font-weight:800;line-height:1.3}
+.hero h1 span{color:var(--acc);text-shadow:0 0 28px rgba(46,196,241,.45)}
+.hero p{color:var(--mute);max-width:620px;margin:0 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:12px;font-weight:600;border:1px solid var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);color:#04121a;box-shadow:0 0 22px rgba(46,196,241,.35)}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:26px 0 8px}
+.tcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.tcard small{color:var(--acc);font-weight:600}
+.tcard h3{margin:4px 0 6px;font-size:18px}
+.tcard a{color:var(--acc2);font-size:14px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mute)}
+.chip b{color:var(--acc)}
+section{padding:38px 0}
+section h2{font-size:26px;margin:0 0 4px}
+section>.wrap>p{color:var(--mute);margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px}
+.tab.on{background:var(--acc);color:#04121a;border-color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.c:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 8px 30px rgba(46,196,241,.12)}
+.c.done{opacity:.6}
+.c h4{margin:0;font-size:16px;line-height:1.5}
+.c p{margin:0;color:var(--mute);font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--acc2)}
+.tag.free{color:var(--ok)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.go{color:var(--acc);font-weight:600;font-size:14px}
+label.ck{font-size:13px;color:var(--mute);cursor:pointer;display:flex;gap:6px;align-items:center}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 16px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:.4s}
+.note{background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--mute);font-size:13px;margin-top:18px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:16px}
+.fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:var(--mute);text-align:center;padding:10px}
+.fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pb{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.add input{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 14px;font:inherit}
+.add button,.pbtn{background:var(--acc);color:#04121a;border:0;border-radius:12px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.add button.s{background:var(--card);color:var(--acc);border:1px solid var(--acc)}
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px}
+.md[hidden]{display:none}
+.mi{width:min(960px,100%)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:#e8f1fb}
+.mf{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--acc)}
+.mf iframe{width:100%;height:100%;border:0}
+.mx{background:var(--acc);color:#04121a;border:0;border-radius:10px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
+.mo{display:inline-block;margin-top:10px;color:var(--acc2);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="logo">⚡ مركز التعلم</span><a class="l" href="#acc">المحاسبة</a><a class="l" href="#dev">البرمجة</a><span class="sp"></span><button class="tg" id="tg" aria-label="تبديل الثيم">🌓</button></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>كل يوم <span>حاجة جديدة</span> في المحاسبة والبرمجة</h1>
+<p>مكان واحد فيه كورسات ولينكات عربية للمحاسب اللي بيتعلم برمجة. اختار مسارك، علّم على اللي خلصته، وتابع تقدمك.</p>
+<div class="btns"><a class="btn p" href="#acc">📊 ابدأ المحاسبة</a><a class="btn" href="#dev">💻 ابدأ البرمجة</a></div>
+<div class="today" id="today"></div>
+<div class="stat"><span class="chip">المنجز: <b id="sDone">0</b> / <b id="sAll">0</b></span><span class="chip">أيام متتالية: <b id="sStreak">0</b> 🔥</span><button class="tg" id="visit" style="font-size:13px">✅ خلصت تعلم النهارده</button></div>
+</div></header>
+
+<section id="acc"><div class="wrap">
+<h2>📊 تعلّم المحاسبة</h2><p>من الأساسيات للقوائم المالية والإكسل.</p>
+<div class="bar"><i id="bAcc"></i></div>
+<div class="tabs" id="tAcc"></div><div class="grid" id="gAcc"></div>
+<div class="note">ملحوظة: لينكات "بحث" بتفتح نتايج جاهزة على YouTube أو Coursera أو Udacity، وبتختار منها القناة أو الكورس اللي يريحك. مفيش كورس محاسبة عربي مؤكد على Udacity، فحطيت لك صفحة الكتالوج. بعض كورسات Udemy ممكن تكون مدفوعة، راجع السعر قبل التسجيل.</div>
+</div></section>
+
+<section id="vid"><div class="wrap">
+<h2>🪐 كوكب المحاسبة وIFRS (الفيديوهات بتشتغل هنا)</h2><p>اضغط ▶ على أي فيديو وهيتفتح في المشغل اللي تحت من غير ما تسيب الموقع.</p>
+<div class="pl"><div class="fr" id="fr">اختار فيديو من القايمة تحت ▼</div><div class="pb"><b id="pt">المشغل</b><a class="go" id="po" href="#" target="_blank" rel="noopener" hidden>لو الفيديو مفتحش افتحه على YouTube ↗</a></div></div>
+<div class="add"><input id="ui" placeholder="الصق لينك فيديو أو قائمة تشغيل من YouTube (مثلًا من قناة MT محاسبة)"><button id="up">▶ شغّل</button><button class="s" id="us">💾 احفظ في مكتبتي</button></div>
+<div class="tabs" id="tVid"></div><div class="grid" id="gVid"></div>
+<div class="note">قناة كوكب المحاسبة (The Accounting Planet) وقناة Easy Accounting بتشتغل كقوائم تشغيل لكل فيديوهاتهم. فيديوهات IFRS اتأكدت من وجودها بالبحث. ملقتش قناة اسمها "MT محاسبة" بشكل مؤكد، فالصق لينك أي فيديو أو قائمة منها فوق وهتشتغل جوا الموقع وتتحفظ عندك. لو مفيش فيديو بيظهر، يبقى المتصفح أو الاستضافة بتمنع التضمين، والزر الأزرق بيفتحه على YouTube.</div>
+</div></section>
+
+<section id="dev"><div class="wrap">
+<h2>💻 تعلّم البرمجة</h2><p>HTML وCSS وJavaScript، وبعدها Git وGitHub وFirebase.</p>
+<div class="bar"><i id="bDev"></i></div>
+<div class="tabs" id="tDev"></div><div class="grid" id="gDev"></div>
+</div></section>
+
+<footer>اتعلم شوية كل يوم. الاستمرار أهم من السرعة. ✨</footer>
+
+<div class="md" id="md" hidden><div class="mi"><div class="mh"><b id="mt"></b><button class="mx" id="mx">✕ إغلاق</button></div><div class="mf" id="mf"></div><a class="mo" id="mo" href="#" target="_blank" rel="noopener">لو الفيديو مفتحش افتحه على YouTube ↗</a></div></div>
+<script>
+const ytS=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ACC=[
+{k:"أساسيات",t:"محاسبة مالية للمبتدئين – عماد خليفة",s:"معارف",d:"65 درس عن القوائم المالية والمعايير. الشهادة مجانية.",u:"https://www.m3aarf.com/certificate/164",f:1},
+{k:"أساسيات",t:"المحاسبة المالية من الصفر – بوابة المحاسبة",s:"معارف",d:"إعداد القوائم وتصحيح الأخطاء والمعايير الدولية.",u:"https://www.m3aarf.com/certificate/7101",f:1},
+{k:"أساسيات",t:"المحاسبة المالية – محاسبة تيوب",s:"معارف",d:"القيود اليومية والتسويات الجردية وتحليل القوائم.",u:"https://www.m3aarf.com/certificate/27004",f:1},
+{k:"أساسيات",t:"Basic accounting in Arabic",s:"Udemy",d:"أساسيات المحاسبة بأمثلة من الواقع.",u:"https://www.udemy.com/course/basic-accounting-in-arabic/"},
+{k:"قوائم مالية",t:"محاسب مالي خبير في 6 ساعات",s:"Udemy",d:"الميزانية وقائمة الدخل والتدفقات النقدية.",u:"https://www.udemy.com/course/expertfinancialaccountant/"},
+{k:"منصات",t:"منصة إدراك – كل الكورسات",s:"Edraak",d:"كورسات مجانية بالعربي، دور على المحاسبة والمالية.",u:"https://www.edraak.org/all_courses",f:1},
+{k:"أساسيات",t:"كوكب المحاسبة – كل الفيديوهات",s:"YouTube",d:"مالية وتكاليف وضرائب وإكسل. بيشتغل جوا الموقع.",u:"https://www.youtube.com/channel/UCoxap1-NZjW0hh6h71wZDww",e:"list:UUoxap1-NZjW0hh6h71wZDww",f:1},
+{k:"أساسيات",t:"Easy Accounting – محاسبة وIFRS",s:"YouTube",d:"شرح مبسط للمحاسبة والمعايير. بيشتغل جوا الموقع.",u:"https://www.youtube.com/channel/UCIDRhTTbFy41-5-cNgm6jKA",e:"list:UUIDRhTTbFy41-5-cNgm6jKA",f:1},
+{k:"IFRS",t:"الإطار المفاهيمي للتقرير المالي",s:"YouTube",d:"مدخل IFRS. بيشتغل جوا الموقع.",u:"https://www.youtube.com/watch?v=tq1MwRuBajE",e:"v:tq1MwRuBajE",f:1},
+{k:"IFRS",t:"IAS 1: عرض القوائم المالية (المحاضرة الأولى)",s:"YouTube",d:"أول محاضرة من كورس IFRS المجاني.",u:"https://www.youtube.com/watch?v=6YZcxXIiRJU",e:"v:6YZcxXIiRJU",f:1},
+{k:"بحث",t:"محاسبة بالعربي على Coursera",s:"Coursera",d:"كورسات المحاسبة المتاحة بالعربي.",u:"https://www.coursera.org/search?query=accounting&language=Arabic",sr:1},
+{k:"بحث",t:"كتالوج Udacity",s:"Udacity",d:"دور على كورسات مالية وتحليل بيانات.",u:"https://www.udacity.com/catalog",sr:1}
+];
+const DEV=[
+{k:"HTML",t:"Learn HTML – Elzero Web School",s:"Elzero",d:"أشهر كورس HTML بالعربي، 24 درس تقريبًا.",u:"https://elzero.org/category/courses/html-course/",f:1},
+{k:"HTML",t:"Build responsive websites with HTML5",s:"Udemy",d:"تصميم مواقع متجاوبة خطوة بخطوة.",u:"https://www.udemy.com/nnbqvnhq/"},
+{k:"CSS",t:"Learn CSS in Arabic 2021 – Elzero",s:"Class Central",d:"88 حلقة من Elzero Web School.",u:"https://www.classcentral.com/course/youtube-learn-css-in-arabic-2021-55922",f:1},
+{k:"JavaScript",t:"Learn JavaScript in Arabic – Elzero",s:"YouTube",d:"سلسلة JavaScript كاملة بالعربي.",u:"https://www.youtube.com/watch?v=GM6dQBmc-Xg",e:"v:GM6dQBmc-Xg",f:1},
+{k:"Git",t:"Version Control with Git",s:"Udacity",d:"كورس إنجليزي عن Git.",u:"https://www.udacity.com/course/version-control-with-git--ud123"},
+{k:"GitHub",t:"Web Development Full Course – Ahmed Karem",s:"Udemy",d:"عربي، فيه Git وGitHub وFirebase وAPIs.",u:"https://www.udemy.com/course/web-development-angulra-php-laravel-full-course/"},
+{k:"Firebase",t:"توثيق Firebase للويب",s:"Firebase Docs",d:"Realtime Database وAuth وHosting.",u:"https://firebase.google.com/docs/web/setup",f:1},
+{k:"Firebase",t:"Zero to Pro Web Developer Bootcamp",s:"Udemy",d:"إنجليزي: Firebase وGit وبناء موقع كامل.",u:"https://www.udemy.com/course/zero-to-pro-web-developer-bootcamp/"}
+];
+const st={done:{},days:[],f:{acc:"الكل",dev:"الكل"}};
+let canSave=true;
+try{const r=localStorage.getItem("lh1");if(r)Object.assign(st,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("lh1",JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(id,data,key,tabs,grid,bar){
+ const ks=["الكل",...new Set(data.map(x=>x.k))];
+ document.getElementById(tabs).innerHTML=ks.map(k=>`<button class="tab ${k===st.f[key]?"on":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+ document.getElementById(tabs).onclick=e=>{const k=e.target.dataset.k;if(!k)return;st.f[key]=k;save();render(id,data,key,tabs,grid,bar)};
+ const list=data.filter(x=>st.f[key]==="الكل"||x.k===st.f[key]);
+ document.getElementById(grid).innerHTML=list.map(x=>{const i=id+data.indexOf(x);return `<div class="c ${st.done[i]?"done":""}"><div class="tags"><span class="tag">${esc(x.s)}</span>${x.f?'<span class="tag free">مجاني</span>':""}${x.sr?'<span class="tag">بحث</span>':""}</div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p><div class="row"><label class="ck"><input type="checkbox" data-i="${i}" ${st.done[i]?"checked":""}> خلصته</label>${x.e?`<button class="pbtn" data-e="${x.e}" data-t="${esc(x.t)}">▶ شغّل هنا</button>`:`<a class="go" href="${x.u}" target="_blank" rel="noopener">افتح ↗</a>`}</div></div>`}).join("");
+ document.getElementById(grid).onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;st.done[i]=e.target.checked;save();all()};
+ const n=data.filter((x,j)=>st.done[id+j]).length;
+ document.getElementById(bar).style.width=Math.round(n/data.length*100)+"%";
+}
+function all(){
+ render("a",ACC,"acc","tAcc","gAcc","bAcc");render("d",DEV,"dev","tDev","gDev","bDev");
+ const n=Object.values(st.done).filter(Boolean).length;
+ document.getElementById("sDone").textContent=n;document.getElementById("sAll").textContent=ACC.length+DEV.length;
+ let s=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(st.days.includes(k)){s++;d.setDate(d.getDate()-1)}else break}
+ document.getElementById("sStreak").textContent=s;
+}
+(function(){
+ const day=Math.floor(Date.now()/864e5),a=ACC[day%ACC.length],p=DEV[day%DEV.length];
+ document.getElementById("today").innerHTML=[["📊 محاسبة النهارده",a],["💻 برمجة النهارده",p]].map(([h,x])=>`<div class="tcard"><small>${h}</small><h3>${esc(x.t)}</h3>${x.e?`<button class="pbtn" data-e="${x.e}" data-t="${esc(x.t)}">▶ شغّل هنا</button>`:`<a href="${x.u}" target="_blank" rel="noopener">ابدأ دلوقتي ↗</a>`}</div>`).join("");
+})();
+document.getElementById("visit").onclick=()=>{const k=new Date().toISOString().slice(0,10);if(!st.days.includes(k))st.days.push(k);save();all()};
+document.getElementById("tg").onclick=()=>{const r=document.documentElement,dk=getComputedStyle(r).getPropertyValue("--bg").trim()==="#06090f";r.dataset.theme=dk?"light":"dark"};
+const V=[
+{k:"كوكب المحاسبة",t:"كل فيديوهات قناة كوكب المحاسبة (قائمة تشغيل)",d:"محاسبة مالية وتكاليف وضرائب وإكسل وبرنامج قيود.",e:"list:UUoxap1-NZjW0hh6h71wZDww"},
+{k:"كوكب المحاسبة",t:"هل الذكاء الاصطناعي سيلغي مهنة المحاسبة؟",d:"بودكاست من كوكب المحاسبة.",e:"v:LBgOc6zdFPk"},
+{k:"IFRS",t:"الإطار المفاهيمي للتقرير المالي",d:"مدخل لفهم معايير IFRS (إصدار 2018).",e:"v:tq1MwRuBajE"},
+{k:"IFRS",t:"IAS 1: عرض القوائم المالية – المحاضرة الأولى",d:"أول محاضرة من كورس IFRS المجاني.",e:"v:6YZcxXIiRJU"},
+{k:"IFRS",t:"IFRS 1: التطبيق الأول للمعايير الدولية",d:"من سلسلة تبسيط المعايير الدولية.",e:"v:_4EzKRE37gY"},
+{k:"IFRS",t:"مفهوم معايير IFRS وأهميتها – الجزء الثالث",d:"شرح للمحاسبين ورجال الأعمال.",e:"v:H6xLgk7tNus"},
+{k:"IFRS",t:"نصيحة لمن يريد تعلم IFRS",d:"خطوات إرشادية للبدء.",e:"v:Bdr35p0083E"},
+{k:"مبتدئ",t:"قناة Easy Accounting (محاسبة وIFRS)",d:"شرح مبسط للمحاسبة وIFRS والضرائب.",e:"list:UUIDRhTTbFy41-5-cNgm6jKA"}
+];
+st.mine=st.mine||[];
+const eu=e=>e.startsWith("list:")?"https://www.youtube.com/embed/videoseries?playsinline=1&list="+e.slice(5):"https://www.youtube.com/embed/"+e.slice(2)+"?playsinline=1";
+const ou=e=>e.startsWith("list:")?"https://www.youtube.com/playlist?list="+e.slice(5):"https://www.youtube.com/watch?v="+e.slice(2);
+function parse(s){s=s.trim();try{const u=new URL(s);const l=u.searchParams.get("list"),v=u.searchParams.get("v");if(v&&/^[\w-]{11}$/.test(v))return "v:"+v;if(l&&/^[\w-]+$/.test(l))return "list:"+l;if(u.hostname==="youtu.be"){const i=u.pathname.slice(1,12);if(/^[\w-]{11}$/.test(i))return "v:"+i}const m=u.pathname.match(/\/(?:embed|shorts)\/([\w-]{11})/);if(m)return "v:"+m[1]}catch(e){}return null}
+function play(e,t){document.getElementById("fr").innerHTML='<iframe src="'+eu(e)+'" title="'+esc(t||"فيديو")+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';document.getElementById("pt").textContent=t||"فيديو";const o=document.getElementById("po");o.href=ou(e);o.hidden=false;document.getElementById("vid").scrollIntoView({behavior:"smooth"})}
+function rVid(){
+ const D=[...V,...st.mine.map(x=>({k:"مكتبتي",t:x.t,d:"محفوظ عندك",e:x.e}))];
+ const ks=["الكل",...new Set(D.map(x=>x.k))];st.f.vid=st.f.vid||"الكل";
+ document.getElementById("tVid").innerHTML=ks.map(k=>'<button class="tab '+(k===st.f.vid?"on":"")+'" data-k="'+esc(k)+'">'+esc(k)+'</button>').join("");
+ document.getElementById("tVid").onclick=ev=>{const k=ev.target.dataset.k;if(!k)return;st.f.vid=k;save();rVid()};
+ const L=D.filter(x=>st.f.vid==="الكل"||x.k===st.f.vid);
+ document.getElementById("gVid").innerHTML=L.map(x=>'<div class="c"><div class="tags"><span class="tag">'+esc(x.k)+'</span><span class="tag free">مجاني</span></div><h4>'+esc(x.t)+'</h4><p>'+esc(x.d)+'</p><div class="row"><button class="pbtn" data-e="'+esc(x.e)+'" data-t="'+esc(x.t)+'">▶ شغّل هنا</button><a class="go" href="'+ou(x.e)+'" target="_blank" rel="noopener">YouTube ↗</a></div></div>').join("");
+ document.getElementById("gVid").onclick=ev=>{const b=ev.target.closest("[data-e]");if(b)play(b.dataset.e,b.dataset.t)};
+}
+document.getElementById("up").onclick=()=>{const e=parse(document.getElementById("ui").value);e?play(e,"فيديو من لينكك"):alert&&0;if(!e)document.getElementById("pt").textContent="اللينك مش مفهوم، الصق لينك YouTube صحيح"};
+document.getElementById("us").onclick=()=>{const e=parse(document.getElementById("ui").value);if(!e){document.getElementById("pt").textContent="اللينك مش مفهوم، الصق لينك YouTube صحيح";return}const n="محفوظ "+(st.mine.length+1);if(!st.mine.some(x=>x.e===e))st.mine.push({e:e,t:n});save();rVid();document.getElementById("ui").value=""};
+play=function(e,t){document.getElementById("mf").innerHTML='<iframe src="'+eu(e)+'" title="'+esc(t||"فيديو")+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';document.getElementById("mt").textContent=t||"";document.getElementById("mo").href=ou(e);document.getElementById("md").hidden=false};
+const cl=()=>{document.getElementById("md").hidden=true;document.getElementById("mf").innerHTML=""};
+document.getElementById("mx").onclick=cl;
+document.getElementById("md").onclick=ev=>{if(ev.target.id==="md")cl()};
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")cl()});
+document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-e]");if(b)play(b.dataset.e,b.dataset.t)});
+rVid();
+all();
+</script>
+</body>
+</html>
