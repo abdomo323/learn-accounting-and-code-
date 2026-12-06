@@ -1,0 +1,23 @@
+{
+  "playlists": [
+    {"id":"ts","pl":"PLDoPjvoNmBAy532K9M_fjiAmrJ0gkCyLJ","cat":"coding","t":"TypeScript – Elzero Web School","by":"Elzero Web School","lang":"عربي","lvl":"متوسط"},
+    {"id":"cfi","pl":"PLl3-0Xe_motSFtbjUM_q6veiaOiembIFC","cat":"accounting","t":"Accounting Fundamentals – CFI","by":"Corporate Finance Institute","lang":"English","lvl":"مبتدئ"}
+  ],
+  "searches": [
+    {"id":"html","q":"Elzero Web School Learn HTML In Arabic","cat":"coding","t":"HTML – Elzero Web School","by":"Elzero Web School","lang":"عربي","lvl":"مبتدئ"},
+    {"id":"css","q":"Elzero Web School Learn CSS In Arabic","cat":"coding","t":"CSS – Elzero Web School","by":"Elzero Web School","lang":"عربي","lvl":"مبتدئ"},
+    {"id":"js","q":"Elzero Web School Learn JavaScript In Arabic","cat":"coding","t":"JavaScript – Elzero Web School","by":"Elzero Web School","lang":"عربي","lvl":"متوسط"},
+    {"id":"fa","q":"المحاسبة المالية أحمد أبو زيد","cat":"accounting","t":"المحاسبة المالية – د. أحمد أبو زيد","by":"Ahmed Abou Zeid","lang":"عربي","lvl":"مبتدئ"},
+    {"id":"tb","q":"Financial Accounting Tony Bell","cat":"accounting","t":"Financial Accounting – Tony Bell","by":"Tony Bell","lang":"English","lvl":"مبتدئ"}
+  ],
+  "channels": [
+    {"handle":"@ElzeroWebSchool","cat":"coding","by":"Elzero Web School","lang":"عربي","lvl":"مبتدئ","min":10}
+  ],
+  "coursera": ["accounting","javascript","html"],
+  "udemy": ["html","javascript","accounting"],
+  "manual": [
+    {"t":"كورسات إدراك المجانية","p":"Edraak","u":"https://www.edraak.org","l":"عربي"},
+    {"t":"كورسات Udacity المجانية","p":"Udacity","u":"https://www.udacity.com","l":"English"},
+    {"t":"كورسات edX (مراجعة مجانية)","p":"edX","u":"https://www.edx.org","l":"English"}
+  ]
+}
